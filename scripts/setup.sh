@@ -34,10 +34,10 @@ fi
 
 # 3. 디렉토리 생성
 mkdir -p "$CLAUDE_COMMANDS"
-mkdir -p "$CLAUDE_SKILLS/team"
+mkdir -p "$CLAUDE_SKILLS"
 if [ -d "$HOME/.codex" ]; then
     mkdir -p "$CODEX_COMMANDS"
-    mkdir -p "$CODEX_SKILLS/team"
+    mkdir -p "$CODEX_SKILLS"
 fi
 
 # 4. Symlink 생성 — agents (파일 단위)
@@ -114,7 +114,7 @@ echo ""
 echo "[CLAUDE.md]"
 TEAM_KNOWLEDGE_LINE="- 팀 지식 저장소: ~/team-knowledge/"
 if [ -f "$CLAUDE_MD" ]; then
-    if grep -qF "$TEAM_KNOWLEDGE_LINE" "$CLAUDE_MD"; then
+    if grep -qF -- "$TEAM_KNOWLEDGE_LINE" "$CLAUDE_MD"; then
         echo "  SKIP (already present)"
     else
         echo "" >> "$CLAUDE_MD"

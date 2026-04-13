@@ -79,8 +79,8 @@ fi
 echo ""
 echo "[CLAUDE.md]"
 TEAM_KNOWLEDGE_LINE="- 팀 지식 저장소: ~/team-knowledge/"
-if [ -f "$CLAUDE_MD" ] && grep -qF "$TEAM_KNOWLEDGE_LINE" "$CLAUDE_MD"; then
-    grep -vF "$TEAM_KNOWLEDGE_LINE" "$CLAUDE_MD" > "${CLAUDE_MD}.tmp"
+if [ -f "$CLAUDE_MD" ] && grep -qF -- "$TEAM_KNOWLEDGE_LINE" "$CLAUDE_MD"; then
+    grep -vF -- "$TEAM_KNOWLEDGE_LINE" "$CLAUDE_MD" > "${CLAUDE_MD}.tmp"
     mv "${CLAUDE_MD}.tmp" "$CLAUDE_MD"
     echo "  REMOVED: 팀 지식 저장소 경로"
 else
